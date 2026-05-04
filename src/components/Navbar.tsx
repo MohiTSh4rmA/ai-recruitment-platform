@@ -7,8 +7,8 @@ import styles from "./Navbar.module.css";
 export default function Navbar() {
   const pathname = usePathname();
 
-  // Hide Navbar in admin panel
-  if (pathname?.startsWith("/admin")) {
+  // Hide Navbar in admin panel and dashboard
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/dashboard")) {
     return null;
   }
 
@@ -28,8 +28,9 @@ export default function Navbar() {
         </div>
 
         <div className={styles.navActions}>
-          <Link href="/admin" className="btn btn-secondary">Dashboard</Link>
-          <Link href="/shortlisting" className="btn btn-primary">Get Started</Link>
+          <Link href="/dashboard" className="btn btn-secondary">Candidate Portal</Link>
+          <Link href="/admin" className="btn btn-secondary" style={{marginLeft: '0.5rem'}}>Admin</Link>
+          <Link href="/shortlisting" className="btn btn-primary" style={{marginLeft: '0.5rem'}}>Get Started</Link>
         </div>
       </div>
     </nav>

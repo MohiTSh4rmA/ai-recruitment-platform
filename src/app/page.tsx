@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Bot, Video, Users } from "lucide-react";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
             Automatically shortlist candidates based on profile matching. Conduct virtual interviews, connect with professionals, and build your network in one unified platform.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/shortlisting" className="btn btn-primary btn-accent">
+            <Link href="/shortlisting" className="btn btn-primary">
               Get Started
             </Link>
             <Link href="/admin" className="btn btn-secondary">
@@ -36,7 +37,9 @@ export default function Home() {
 
           <div className={styles.featuresGrid}>
             <div className={`glass-panel ${styles.featureCard}`}>
-              <div className={styles.featureIcon}>🤖</div>
+              <div className={styles.featureIcon}>
+                <Bot size={40} color="var(--primary)" />
+              </div>
               <h3>Automated Shortlisting</h3>
               <p>Match candidates against job requirements using advanced AI. Save hours of manual review.</p>
               <ul className={styles.featureList}>
@@ -47,7 +50,9 @@ export default function Home() {
             </div>
 
             <div className={`glass-panel ${styles.featureCard}`}>
-              <div className={styles.featureIcon}>🎥</div>
+              <div className={styles.featureIcon}>
+                <Video size={40} color="var(--accent)" />
+              </div>
               <h3>Integrated Interviews</h3>
               <p>Conduct HD video interviews directly within the platform with built-in recording and notes.</p>
               <ul className={styles.featureList}>
@@ -58,7 +63,9 @@ export default function Home() {
             </div>
 
             <div className={`glass-panel ${styles.featureCard}`}>
-              <div className={styles.featureIcon}>🤝</div>
+              <div className={styles.featureIcon}>
+                <Users size={40} color="var(--success)" />
+              </div>
               <h3>Networking & Messaging</h3>
               <p>Build a professional network, send direct messages, and maintain relationships.</p>
               <ul className={styles.featureList}>

@@ -1,19 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --secondary: #27272a;
-  --secondary-hover: #3f3f46;
-  --accent: #8b5cf6;
-  --border: #27272a;
-  --muted: #a1a1aa;
-  --success: #10b981;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --glass-bg: rgba(24, 24, 27, 0.7);
+  /* Enterprise Dark Theme */
+  --background: #09090b; /* Zinc 950 */
+  --foreground: #fafafa; /* Zinc 50 */
+  
+  --primary: #4f46e5; /* Indigo 600 */
+  --primary-hover: #4338ca; /* Indigo 700 */
+  --accent: #0ea5e9; /* Sky 500 */
+  --accent-hover: #0284c7; /* Sky 600 */
+  
+  --secondary: #18181b; /* Zinc 900 */
+  --secondary-hover: #27272a; /* Zinc 800 */
+  --border: #27272a; /* Zinc 800 */
+  --muted: #a1a1aa; /* Zinc 400 */
+  
+  --success: #10b981; /* Emerald 500 */
+  --danger: #ef4444; /* Red 500 */
+  --warning: #f59e0b; /* Amber 500 */
+  
+  --glass-bg: rgba(24, 24, 27, 0.6);
   --glass-border: rgba(255, 255, 255, 0.08);
 }
 
@@ -26,7 +32,7 @@
 html, body {
   max-width: 100vw;
   overflow-x: hidden;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Inter', sans-serif;
   background-color: var(--background);
   color: var(--foreground);
   line-height: 1.5;
@@ -43,7 +49,7 @@ button {
   cursor: pointer;
 }
 
-/* Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -54,12 +60,12 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--secondary); 
+  background: var(--border); 
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary-hover); 
+  background: var(--muted); 
 }
 
 /* Animations */
@@ -69,22 +75,17 @@ button {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+  animation: fadeIn 0.4s ease-out forwards;
 }
 
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
-}
-
-/* Utility Classes */
+/* Utilities */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .container {
@@ -93,6 +94,7 @@ button {
   padding: 0 2rem;
 }
 
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -108,13 +110,13 @@ button {
 .btn-primary {
   background-color: var(--primary);
   color: white;
-  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.2);
 }
 
 .btn-primary:hover {
   background-color: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.23);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
 }
 
 .btn-secondary {
@@ -125,22 +127,22 @@ button {
 
 .btn-secondary:hover {
   background-color: var(--secondary-hover);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background-color: var(--accent);
   color: white;
 }
 
 .btn-accent:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
+/* Gradients */
 .text-gradient {
-  background: linear-gradient(to right, var(--primary), #60a5fa, var(--accent));
+  background: linear-gradient(to right, var(--foreground), var(--primary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -150,10 +152,6 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.grid {
-  display: grid;
 }
 
 .section {

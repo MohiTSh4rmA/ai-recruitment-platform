@@ -7,8 +7,8 @@ import styles from "./Footer.module.css";
 export default function Footer() {
   const pathname = usePathname();
 
-  // Hide Footer in admin panel
-  if (pathname?.startsWith("/admin")) {
+  // Hide Footer in admin panel and dashboard
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/dashboard")) {
     return null;
   }
 
